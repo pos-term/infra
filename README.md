@@ -8,12 +8,14 @@
 
 ```bash
 cp .env.example .env
-docker compose up --build
+docker compose pull payment-processor
+docker compose up -d
+curl -fsS http://localhost:8080/readyz
 ```
 
-Сервис `payment-processor` собирается из соседнего репозитория: `payment-processor` должен лежать рядом с `infra` (`../payment-processor`). Проверка: `curl http://localhost:8080/healthz`.
+Compose скачивает версионированный образ `payment-processor` из GitHub Container Registry. Весь серверный стенд запускается из одного checkout `infra`. Когда процессор соединится с Kafka и PostgreSQL, `/readyz` вернёт `{"status":"ready"}`.
 
-> В будущем образ `payment-processor` будет публиковаться в реестр, и сборка из соседнего репозитория станет не нужна.
+Для приватного пакета выполните `docker login ghcr.io` с токеном GitHub classic с правом `read:packages` и доступом к пакету. Чтобы запустить другую сборку, укажите её полный адрес в `PAYMENT_PROCESSOR_IMAGE` в `.env`. Версию в `docker-compose.yml` обновляют после публикации соответствующего тега процессора.
 
 ## Контракты
 
