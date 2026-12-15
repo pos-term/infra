@@ -30,7 +30,7 @@ To call the API from Swagger UI, keep the default server and enter the processor
 - **History filters:** terminal, one or more `status` values, a `transaction_id` prefix, an `amount_minor` range, currency, failure reason, and the `from <= created_at < to` time interval are supported. All filters are optional and combined with AND; multiple statuses are combined with OR. `max_amount_minor` must not be less than `min_amount_minor`.
 - **Pagination:** cursor-based, newest first. The order is defined by `transaction_id`: UUIDv7 is ordered by creation time. The cursor is opaque and taken from `next_cursor`.
 - **Errors:** RFC 9457 format (`application/problem+json`) with a stable `code` field: `invalid_parameter`, `unauthorized`, `not_found`, `internal_error`.
-- **`reason` codes:** the list is not fixed yet; it is shared with the Kafka contract (`pos.transaction-results.v1`).
+- **`reason` codes:** REST and SSE share the [decline reasons defined for Kafka](../../../docs/kafka/i18n/en/README.md#decline-reasons).
 
 ## Versioning
 

@@ -267,8 +267,9 @@ components:
 
     Reason:
       description: |
-        null unless `status` is `failed`; then a reason code in UPPER_SNAKE_CASE (e.g. LIMIT_EXCEEDED).
-        The list of codes is not fixed yet and is shared with pos.transaction-results.v1.
+        null unless `status` is `failed`. Current codes are UNSUPPORTED_CURRENCY,
+        AMOUNT_BELOW_MINIMUM, and LIMIT_EXCEEDED, shared with pos.transaction-results.v1.
+        Clients should accept additional codes in UPPER_SNAKE_CASE.
       type: [string, "null"]
       pattern: "^[A-Z][A-Z0-9_]*$"
 

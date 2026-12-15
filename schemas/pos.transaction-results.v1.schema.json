@@ -33,7 +33,7 @@
       "enum": ["success", "failed"]
     },
     "reason": {
-      "description": "null on success, otherwise a reason code in UPPER_SNAKE_CASE (e.g. LIMIT_EXCEEDED). The list of codes is not fixed yet.",
+      "description": "null on success, otherwise a reason code in UPPER_SNAKE_CASE. Current codes are UNSUPPORTED_CURRENCY, AMOUNT_BELOW_MINIMUM, and LIMIT_EXCEEDED. Clients should accept additional codes.",
       "type": ["string", "null"],
       "pattern": "^[A-Z][A-Z0-9_]*$"
     },
