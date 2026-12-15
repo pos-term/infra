@@ -128,8 +128,18 @@ Only errors that a retry cannot fix go to the DLQ. A failed payment (for example
 - Time: RFC 3339 in UTC with milliseconds.
 - `seq`: per-terminal event counter, gaps reveal lost events.
 - `status`: only `success` or `failed`.
-- `reason`: `null` on success, otherwise a code from a predefined list.
+- `reason`: `null` on success, otherwise a code in UPPER_SNAKE_CASE.
 - `schema_version`: integer. An unknown version sends the message to the DLQ.
+
+### Decline reasons
+
+| Code | Condition |
+|---|---|
+| `UNSUPPORTED_CURRENCY` | The currency is absent from the configured `ALLOWED_CURRENCIES` list |
+| `AMOUNT_BELOW_MINIMUM` | The amount is below the enabled `MIN_AMOUNT_MINOR` bound |
+| `LIMIT_EXCEEDED` | The amount is above the enabled `MAX_AMOUNT_MINOR` bound |
+
+The processor evaluates the rules in table order. Amount bounds are inclusive. An empty currency list or a zero amount bound disables that check. Consumers should accept additional codes in the same format.
 
 ## Guarantees and settings
 

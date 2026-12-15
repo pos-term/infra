@@ -118,6 +118,9 @@ services:
       REDIS_ADDR: redis:6379
       # Static Bearer token for the REST API (prototype-level auth, see api/README.md)
       API_TOKEN: ${API_TOKEN:-dev-token}
+      MIN_AMOUNT_MINOR: "${MIN_AMOUNT_MINOR:-0}"
+      MAX_AMOUNT_MINOR: "${MAX_AMOUNT_MINOR:-10000000}"
+      ALLOWED_CURRENCIES: "${ALLOWED_CURRENCIES:-}"
     restart: unless-stopped
 
   swagger-ui:
