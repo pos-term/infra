@@ -4,6 +4,8 @@
 
 Инфраструктура проекта: Docker Compose и конфиги для локального и тестового развёртывания Kafka, Redis, Postgres и сервиса payment-processor.
 
+**[Запуск всего POS Term с нуля](docs/quickstart.md)** — стенд, терминал, Android и проверка первого платежа.
+
 ## Запуск
 
 ```bash

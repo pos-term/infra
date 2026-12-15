@@ -4,6 +4,8 @@
 
 Project infrastructure: Docker Compose and configs for local and test deployment of Kafka, Redis, Postgres, and the payment-processor service.
 
+**[Start the complete POS Term project](../../docs/quickstart.md)** — bring up the stack, run the terminal and Android app, and verify a payment (in Russian).
+
 ## Running
 
 ```bash
