@@ -8,12 +8,14 @@ Project infrastructure: Docker Compose and configs for local and test deployment
 
 ```bash
 cp .env.example .env
-docker compose up --build
+docker compose pull payment-processor
+docker compose up -d
+curl -fsS http://localhost:8080/readyz
 ```
 
-The `payment-processor` service is built from the sibling repository: `payment-processor` must be checked out next to `infra` (`../payment-processor`). Check: `curl http://localhost:8080/healthz`.
+Compose pulls a versioned `payment-processor` image from GitHub Container Registry. The complete backend stack runs from a single `infra` checkout. Once the processor can reach Kafka and PostgreSQL, `/readyz` returns `{"status":"ready"}`.
 
-> In the future the `payment-processor` image will be published to a registry, and building from the sibling repository will no longer be needed.
+For a private package, run `docker login ghcr.io` with a GitHub classic token that has `read:packages` and access to the package. To run a different build, set `PAYMENT_PROCESSOR_IMAGE` in `.env` to its full image reference. Update the version pinned in `docker-compose.yml` after the corresponding processor tag has been published.
 
 ## Contracts
 

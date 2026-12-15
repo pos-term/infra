@@ -98,9 +98,7 @@ services:
     restart: unless-stopped
 
   payment-processor:
-    # Built from the sibling repository: ../payment-processor must be checked out next to infra.
-    build:
-      context: ../payment-processor
+    image: ${PAYMENT_PROCESSOR_IMAGE:-ghcr.io/pos-term/payment-processor:v0.1.0}
     container_name: pos-payment-processor
     depends_on:
       kafka-init:
